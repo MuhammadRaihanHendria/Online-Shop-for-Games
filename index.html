@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameZone Store</title>
+
+    <link rel="stylesheet" href="output.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="bg-slate-900 text-white">
+
+
+<header class="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur">
+
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+
+        <a href="#" class="text-3xl font-bold text-blue-500">
+
+            🎮 GameZone
+
+        </a>
+
+        <nav class="hidden md:flex gap-8">
+
+            <a href="#home" class="hover:text-blue-500 duration-300">
+                Home
+            </a>
+
+            <a href="#games" class="hover:text-blue-500 duration-300">
+                Games
+            </a>
+
+            <a href="#promo" class="hover:text-blue-500 duration-300">
+                Promo
+            </a>
+
+            <a href="#contact" class="hover:text-blue-500 duration-300">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="flex items-center gap-5">
+
+            <button>
+
+                <i class="fa-solid fa-magnifying-glass text-xl"></i>
+
+            </button>
+
+            <button class="relative">
+
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+
+                <span id="cartCount"
+                    class="absolute -top-3 -right-3 bg-red-600 w-6 h-6 rounded-full flex justify-center items-center text-xs">
+
+                    0
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<section id="home" class="relative h-screen overflow-hidden">
+
+
+    <img
+
+        id="banner"
+
+        src="./images/banner1.jpg"
+
+        class="absolute inset-0 w-full h-full object-cover"
+
+    >
+
+
+    <div class="absolute inset-0 bg-black/60">
+
+    </div>
+
+
+    <div class="relative z-10 flex flex-col justify-center items-center h-full text-center px-5">
+
+        <h1 class="text-6xl md:text-7xl font-extrabold mb-6">
+
+            Top Up Game Favoritmu
+
+        </h1>
+
+        <p class="text-xl text-gray-200 mb-10">
+
+            Cepat • Aman • Murah • 24 Jam
+
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-4">
+
+            <input
+
+                type="text"
+
+                id="search"
+
+                placeholder="Cari Game..."
+
+                class="w-80 p-4 rounded-lg text-black"
+
+            >
+
+            <button
+
+                class="bg-blue-600 hover:bg-blue-700 px-8 rounded-lg">
+
+                Cari
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="bg-slate-950">
+
+    <div class="max-w-7xl mx-auto py-12">
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+            <div class="text-center">
+
+                <i class="fa-solid fa-shield-halved text-5xl text-blue-500 mb-4"></i>
+
+                <h3 class="font-bold">
+
+                    Aman
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    100% Terpercaya
+
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <i class="fa-solid fa-bolt text-5xl text-yellow-400 mb-4"></i>
+
+                <h3 class="font-bold">
+
+                    Cepat
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Proses Instan
+
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <i class="fa-solid fa-wallet text-5xl text-green-500 mb-4"></i>
+
+                <h3 class="font-bold">
+
+                    Murah
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Harga Bersaing
+
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <i class="fa-solid fa-headset text-5xl text-red-500 mb-4"></i>
+
+                <h3 class="font-bold">
+
+                    Support
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Online 24 Jam
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="games" class="max-w-7xl mx-auto py-20 px-6">
+
+<h2 class="text-5xl font-bold text-center mb-16">
+
+Game Populer
+
+</h2>
+
+<div id="gameList"
+
+class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/mlbb.jpg"
+        alt="Mobile Legends"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            Mobile Legends
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            Diamond
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp15.000
+
+        </p>
+
+        <button
+            onclick="openModal('Mobile Legends')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/freefire.jpg"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            Free Fire
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            Diamond
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp10.000
+
+        </p>
+
+        <button
+            onclick="openModal('Free Fire')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/pubgm.jpg"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            PUBG Mobile
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            UC
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp16.000
+
+        </p>
+
+        <button
+            onclick="openModal('PUBG Mobile')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/valorant.jpg"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            Valorant
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            VP
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp20.000
+
+        </p>
+
+        <button
+            onclick="openModal('Valorant')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/genshinimpact.jpg"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            Genshin Impact
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            Genesis Crystal
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp16.000
+
+        </p>
+
+        <button
+            onclick="openModal('Genshin Impact')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="card bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:scale-105 duration-300">
+
+    <img src="./images/hok.jpg"
+        class="w-full h-56 object-cover">
+
+    <div class="p-6">
+
+        <h3 class="text-3xl font-bold">
+
+            Honor Of Kings
+
+        </h3>
+
+        <p class="text-gray-400 mt-2">
+
+            Token
+
+        </p>
+
+        <p class="text-blue-400 text-2xl font-bold mt-3">
+
+            Mulai Rp12.000
+
+        </p>
+
+        <button
+            onclick="openModal('Honor Of Kings')"
+            class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg">
+
+            Beli Sekarang
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="promo" class="bg-gradient-to-r from-blue-700 to-purple-700 py-20">
+
+<div class="max-w-6xl mx-auto text-center">
+
+<h2 class="text-5xl font-bold mb-5">
+
+🔥 Promo Hari Ini
+
+</h2>
+
+<p class="text-xl mb-8">
+
+Diskon hingga <span class="font-bold">30%</span> untuk semua top up game.
+
+</p>
+
+<button class="bg-yellow-400 hover:bg-yellow-500 text-black px-10 py-4 rounded-xl font-bold">
+
+Lihat Promo
+
+</button>
+
+</div>
+
+</section>
+
+
+<footer id="contact" class="bg-slate-950 py-10">
+
+<div class="text-center">
+
+<h2 class="text-4xl font-bold text-blue-500">
+
+🎮 GameZone Store
+
+</h2>
+
+<p class="mt-5 text-gray-400">
+
+Top Up Game Cepat, Aman, dan Terpercaya
+
+</p>
+
+<p class="mt-3">
+
+Email :
+support@gamezone.com
+
+</p>
+
+<p>
+
+WhatsApp :
+0812-3456-7890
+
+</p>
+
+<p class="mt-8 text-gray-500">
+
+© 2026 GameZone Store
+
+</p>
+
+</div>
+
+</footer>
+
+
+<div id="buyModal"
+class="hidden fixed inset-0 bg-black/70 z-50 justify-center items-center">
+
+<div class="bg-white text-black rounded-2xl p-8 w-[400px]">
+
+<h2 class="text-3xl font-bold mb-6">
+
+Top Up Game
+
+</h2>
+
+<form id="buyForm">
+
+<input
+id="gameName"
+readonly
+class="w-full border p-3 rounded-lg mb-4">
+
+<input
+id="userId"
+placeholder="Masukkan User ID"
+class="w-full border p-3 rounded-lg mb-4"
+required>
+
+<select
+id="nominal"
+class="w-full border p-3 rounded-lg mb-4">
+
+<option>86 Diamond - Rp15.000</option>
+
+<option>172 Diamond - Rp30.000</option>
+
+<option>257 Diamond - Rp50.000</option>
+
+<option>514 Diamond - Rp100.000</option>
+
+</select>
+
+<select
+id="payment"
+class="w-full border p-3 rounded-lg mb-6">
+
+<option>DANA</option>
+
+<option>OVO</option>
+
+<option>GoPay</option>
+
+<option>ShopeePay</option>
+
+<option>QRIS</option>
+
+</select>
+
+<div class="flex gap-3">
+
+<button
+type="submit"
+class="bg-blue-600 text-white w-full py-3 rounded-lg">
+
+Bayar
+
+</button>
+
+<button
+type="button"
+onclick="closeModal()"
+class="bg-red-500 text-white w-full py-3 rounded-lg">
+
+Batal
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
